@@ -1,0 +1,880 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ASTERLINK — Raih Penghasilan Pasti, Jadi Lah Mitra Asterlink Hari Ini!</title>
+  <meta name="description" content="Asterlink (PT Asterlink Indonesia) adalah perusahaan jasa teknologi keuangan berbasis EDC dan Aplikasi Mobile Android untuk transaksi Mini ATM, QRIS, PPOB, dan Point of Sale." />
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Google Fonts: Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+          },
+          colors: {
+            navy: '#090E2C',
+            asterred: '#E52020',
+          },
+        },
+      },
+    };
+  </script>
+
+  <style>
+    /* Pola grid halus untuk Hero & Footer */
+    .bg-grid-pattern {
+      background-image:
+        linear-gradient(to right, rgba(255, 255, 255, 0.08) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(255, 255, 255, 0.08) 1px, transparent 1px);
+      background-size: 64px 64px;
+    }
+
+    /* Kanopi bergaris merah-putih untuk section Kemitraan */
+    .canopy-stripes {
+      background: repeating-linear-gradient(
+        90deg,
+        #E52020 0px,
+        #E52020 36px,
+        #FFFFFF 36px,
+        #FFFFFF 72px
+      );
+    }
+  </style>
+</head>
+<body class="font-sans bg-white text-slate-800 antialiased selection:bg-[#E52020] selection:text-white">
+
+  <!-- ==================== 1. NAVBAR ==================== -->
+  <header class="sticky top-0 z-50 w-full bg-[#090E2C] border-b border-white/10">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex items-center justify-between h-16 sm:h-[72px]">
+        
+        <!-- Kiri: Logo Merah Segitiga + Teks Putih 'asterlink' -->
+        <a href="#home" class="flex items-center gap-2.5 group">
+          <svg class="w-7 h-7 text-[#E52020] transition-transform group-hover:scale-105" viewBox="0 0 32 32" fill="none">
+            <path d="M16 3L29 27H3L16 3Z" fill="currentColor" />
+            <path d="M16 11L22 23H10L16 11Z" fill="#090E2C" />
+          </svg>
+          <span class="text-xl font-bold tracking-tight text-white">asterlink</span>
+        </a>
+
+        <!-- Tengah: Menu Pill Transparan Gelap -->
+        <nav class="hidden lg:flex items-center gap-1 bg-white/10 border border-white/15 rounded-full p-1 backdrop-blur-sm">
+          <a href="#home" class="px-4 py-1.5 rounded-full bg-white text-[#090E2C] text-xs font-semibold transition-all">Home</a>
+          <a href="#tentang-kami" class="px-3.5 py-1.5 rounded-full text-slate-200 hover:text-white text-xs font-medium transition-colors">Tentang Kami</a>
+          <a href="#produk-layanan" class="px-3.5 py-1.5 rounded-full text-slate-200 hover:text-white text-xs font-medium transition-colors">Produk &amp; Layanan</a>
+          <a href="#kemitraan" class="px-3.5 py-1.5 rounded-full text-slate-200 hover:text-white text-xs font-medium transition-colors">Kemitraan</a>
+          <a href="#faq" class="px-3.5 py-1.5 rounded-full text-slate-200 hover:text-white text-xs font-medium transition-colors">FAQ</a>
+          <a href="#blog" class="px-3.5 py-1.5 rounded-full text-slate-200 hover:text-white text-xs font-medium transition-colors">Blog</a>
+          <a href="#kontak" class="px-3.5 py-1.5 rounded-full text-slate-200 hover:text-white text-xs font-medium transition-colors">Kontak</a>
+        </nav>
+
+        <!-- Kanan: Tombol Pill Merah 'Masuk ke Akun' & Mobile Menu -->
+        <div class="flex items-center gap-3">
+          <a href="https://wa.me/6285353730891?text=Halo%20Asterlink%2C%20saya%20ingin%20bergabung%20menjadi%20mitra"
+             target="_blank"
+             rel="noopener noreferrer"
+             class="hidden sm:inline-flex items-center justify-center px-5 py-2 rounded-full bg-[#E52020] hover:bg-red-700 text-white text-xs font-semibold shadow-md shadow-red-600/25 transition-all">
+            Masuk ke Akun
+          </a>
+
+          <button id="mobile-menu-btn" type="button" aria-label="Buka menu" class="lg:hidden p-2 rounded-xl text-white hover:bg-white/10">
+            <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path id="icon-open" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16" />
+              <path id="icon-close" class="hidden" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" />
+            </svg>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Mobile Dropdown -->
+    <div id="mobile-menu" class="hidden lg:hidden bg-[#090E2C] border-t border-white/10 px-4 py-4 space-y-2">
+      <a href="#home" class="mobile-link block px-4 py-2 rounded-xl bg-white text-[#090E2C] text-sm font-semibold">Home</a>
+      <a href="#tentang-kami" class="mobile-link block px-4 py-2 rounded-xl text-slate-200 hover:bg-white/10 text-sm">Tentang Kami</a>
+      <a href="#produk-layanan" class="mobile-link block px-4 py-2 rounded-xl text-slate-200 hover:bg-white/10 text-sm">Produk &amp; Layanan</a>
+      <a href="#kemitraan" class="mobile-link block px-4 py-2 rounded-xl text-slate-200 hover:bg-white/10 text-sm">Kemitraan</a>
+      <a href="#faq" class="mobile-link block px-4 py-2 rounded-xl text-slate-200 hover:bg-white/10 text-sm">FAQ</a>
+      <a href="#blog" class="mobile-link block px-4 py-2 rounded-xl text-slate-200 hover:bg-white/10 text-sm">Blog</a>
+      <a href="#kontak" class="mobile-link block px-4 py-2 rounded-xl text-slate-200 hover:bg-white/10 text-sm">Kontak</a>
+      <a href="https://wa.me/6285353730891?text=Halo%20Asterlink%2C%20saya%20ingin%20bergabung%20menjadi%20mitra"
+         target="_blank"
+         rel="noopener noreferrer"
+         class="block text-center px-4 py-2.5 rounded-full bg-[#E52020] text-white text-sm font-semibold mt-2">
+        Masuk ke Akun
+      </a>
+    </div>
+  </header>
+
+  <!-- ==================== 2. HERO SECTION ==================== -->
+  <section id="home" class="relative bg-gradient-to-br from-[#2E74B5] to-[#4396E0] bg-grid-pattern pt-12 pb-28 sm:pt-16 sm:pb-36 overflow-hidden">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
+        
+        <!-- Kiri: Teks & Tombol -->
+        <div class="lg:col-span-7 text-center lg:text-left">
+          <h1 class="text-3xl sm:text-4xl lg:text-[44px] font-extrabold text-white leading-[1.2] tracking-tight mb-5">
+            Raih Penghasilan Pasti,<br />
+            Jadi Lah Mitra Asterlink<br />
+            <span class="italic font-bold">Hari Ini!</span>
+          </h1>
+          <p class="text-sm sm:text-base text-blue-50/90 max-w-xl mx-auto lg:mx-0 leading-relaxed mb-8">
+            Siapa pun kamu, cukup punya EDC Asterlink dan dukungan tim andal kami, buka usaha bisa berkembang lancar dan beri hasil tiap hari.
+          </p>
+
+          <div class="flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-3.5">
+            <a href="https://wa.me/6285353730891?text=Halo%20Asterlink%2C%20saya%20ingin%20bergabung%20menjadi%20mitra"
+               target="_blank"
+               rel="noopener noreferrer"
+               class="w-full sm:w-auto px-7 py-3 rounded-full bg-[#E52020] hover:bg-red-700 text-white text-sm font-semibold shadow-lg shadow-red-900/20 transition-all hover:-translate-y-0.5 text-center">
+              Gabung Sekarang
+            </a>
+            <a href="#cara-kerja"
+               class="w-full sm:w-auto px-7 py-3 rounded-full bg-white hover:bg-slate-100 text-[#E52020] text-sm font-semibold shadow-md transition-all hover:-translate-y-0.5 text-center">
+              Lihat Cara Kerja
+            </a>
+          </div>
+        </div>
+
+        <!-- Kanan: Ilustrasi Agen Memegang Mesin EDC -->
+        <div class="lg:col-span-5 flex justify-center lg:justify-end">
+          <div class="relative w-72 sm:w-80 lg:w-96">
+            <img src="https://placehold.co/420x400/1E5A96/FFFFFF?text=Agen+Mitra+Asterlink+%26+Mesin+EDC"
+                 onerror="this.src='https://placehold.co/420x400/1E5A96/FFFFFF?text=Mitra+Asterlink'"
+                 alt="Agen Mitra Asterlink memegang mesin EDC biru-putih"
+                 class="w-full h-auto rounded-3xl shadow-2xl border-4 border-white/20 object-cover" />
+            <!-- Badge EDC Melayang -->
+            <div class="absolute -bottom-4 -left-4 bg-white rounded-2xl p-3 shadow-xl border border-slate-100 flex items-center gap-3">
+              <div class="w-10 h-10 rounded-xl bg-blue-600 flex items-center justify-center text-white font-bold text-xs">EDC</div>
+              <div>
+                <p class="text-xs font-bold text-slate-900">Mesin EDC Asterlink</p>
+                <p class="text-[11px] text-emerald-600 font-semibold">Transaksi Cepat &amp; Aman</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- Kartu Fitur Mengambang (Overlapping Hero) -->
+  <div class="relative z-20 max-w-5xl mx-auto px-4 sm:px-6 -mt-16 sm:-mt-20">
+    <div class="bg-white rounded-2xl shadow-xl border border-slate-100 p-5 sm:p-6 grid grid-cols-1 md:grid-cols-12 gap-6 items-center">
+      <!-- Sisi Kiri: Kotak Merah-Biru Mesin EDC -->
+      <div class="md:col-span-3 rounded-xl bg-gradient-to-br from-[#8B0000] via-[#B21818] to-[#090E2C] p-4 text-white flex items-center justify-center min-h-[100px] shadow-inner">
+        <div class="text-center">
+          <div class="w-9 h-9 mx-auto mb-1.5 rounded-full bg-white/20 flex items-center justify-center">
+            <svg class="w-5 h-5 text-white" fill="currentColor" viewBox="0 0 24 24">
+              <path d="M8 5v14l11-7z" />
+            </svg>
+          </div>
+          <span class="text-xs font-bold tracking-wide">EDC asterlink</span>
+        </div>
+      </div>
+
+      <!-- Sisi Kanan: 3 Kolom Fitur -->
+      <div class="md:col-span-9 grid grid-cols-1 sm:grid-cols-3 gap-6">
+        <!-- Tanpa Ribet -->
+        <div class="space-y-1.5">
+          <div class="w-8 h-8 rounded-lg bg-red-50 text-[#E52020] flex items-center justify-center">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z" />
+            </svg>
+          </div>
+          <h3 class="text-sm font-bold text-slate-900">Tanpa Ribet</h3>
+          <p class="text-xs text-slate-500 leading-relaxed">Daftar cepat &amp; praktis langsung bisa mulai</p>
+        </div>
+
+        <!-- Ringan -->
+        <div class="space-y-1.5">
+          <div class="w-8 h-8 rounded-lg bg-red-50 text-[#E52020] flex items-center justify-center">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8c-1.657 0-3 .895-3 2s1.343 2 3 2 3 .895 3 2-1.343 2-3 2m0-8c1.11 0 2.08.402 2.599 1M12 8V7m0 1v8m0 0v1m0-1c-1.11 0-2.08-.402-2.599-1" />
+            </svg>
+          </div>
+          <h3 class="text-sm font-bold text-slate-900">Ringan</h3>
+          <p class="text-xs text-slate-500 leading-relaxed">Modal awal kecil, hasil langsung terasa</p>
+        </div>
+
+        <!-- Bebas -->
+        <div class="space-y-1.5">
+          <div class="w-8 h-8 rounded-lg bg-red-50 text-[#E52020] flex items-center justify-center">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" />
+            </svg>
+          </div>
+          <h3 class="text-sm font-bold text-slate-900">Bebas</h3>
+          <p class="text-xs text-slate-500 leading-relaxed">Tanpa target &amp; denda, usaha lebih tenang</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== 3. SECTION TENTANG KAMI ==================== -->
+  <section id="tentang-kami" class="py-20 bg-white">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center mb-14">
+        
+        <!-- Kiri: Teks Tentang Kami -->
+        <div class="lg:col-span-6">
+          <span class="inline-block px-4 py-1 rounded-full bg-red-50 border border-red-200 text-[#E52020] text-xs font-semibold mb-4">
+            Tentang Kami
+          </span>
+          <h2 class="text-3xl sm:text-4xl font-extrabold text-slate-900 leading-tight mb-5">
+            Inklusi Keuangan Digital untuk <span class="text-[#E52020] italic">Semua</span>
+          </h2>
+          <p class="text-sm sm:text-base text-slate-600 leading-relaxed mb-8">
+            Asterlink (PT Asterlink Indonesia) adalah perusahaan jasa teknologi keuangan yang bergerak di bidang penyediaan solusi pembayaran digital berbasis EDC (Electronic Data Capture) dan juga Aplikasi berbasis Mobile Android dan Merupakan Lembaga Non Bank.
+          </p>
+
+          <!-- Banner CTA Gelap Membulat -->
+          <div class="bg-[#090E2C] rounded-full p-2 pl-6 flex flex-col sm:flex-row items-center justify-between gap-3 shadow-lg">
+            <span class="text-white text-xs sm:text-sm font-semibold text-center sm:text-left">
+              Gabung dan dapatkan keuntungan menjanjikan!
+            </span>
+            <a href="https://wa.me/6285353730891?text=Halo%20Asterlink%2C%20saya%20ingin%20bergabung%20menjadi%20mitra"
+               target="_blank"
+               rel="noopener noreferrer"
+               class="w-full sm:w-auto px-6 py-2.5 rounded-full bg-[#E52020] hover:bg-red-700 text-white text-xs font-semibold whitespace-nowrap text-center transition-colors">
+              Gabung Sekarang
+            </a>
+          </div>
+        </div>
+
+        <!-- Kanan: Kolase Foto Agen/Mitra -->
+        <div class="lg:col-span-6">
+          <div class="grid grid-cols-2 gap-4">
+            <img src="https://placehold.co/300x260/F1F5F9/090E2C?text=Mitra+Asterlink+1" alt="Mitra Asterlink" class="w-full h-48 object-cover rounded-2xl shadow-md border border-slate-100" />
+            <img src="https://placehold.co/300x260/FEE2E2/E52020?text=Mitra+Asterlink+2" alt="Agen Asterlink" class="w-full h-48 object-cover rounded-2xl shadow-md border border-slate-100 mt-6" />
+            <img src="https://placehold.co/300x260/E0F2FE/2E74B5?text=Mitra+Asterlink+3" alt="Outlet Mitra" class="w-full h-48 object-cover rounded-2xl shadow-md border border-slate-100 -mt-4" />
+            <img src="https://placehold.co/300x260/F8FAFC/090E2C?text=Mitra+Asterlink+4" alt="Transaksi EDC" class="w-full h-48 object-cover rounded-2xl shadow-md border border-slate-100 mt-2" />
+          </div>
+        </div>
+
+      </div>
+
+      <!-- Baris Statistik -->
+      <div class="bg-slate-50 rounded-2xl p-8 sm:p-10 grid grid-cols-1 sm:grid-cols-3 gap-8 border border-slate-100">
+        <div>
+          <div class="w-10 h-1 bg-[#E52020] rounded-full mb-3"></div>
+          <div class="text-3xl sm:text-4xl font-extrabold text-slate-900">300 <span class="text-[#E52020]">+</span></div>
+          <p class="text-xs sm:text-sm text-slate-500 mt-1">Mitra bergabung di puluhan daerah di Indonesia</p>
+        </div>
+        <div>
+          <div class="w-10 h-1 bg-[#E52020] rounded-full mb-3"></div>
+          <div class="text-3xl sm:text-4xl font-extrabold text-slate-900">5jt <span class="text-[#E52020]">+</span></div>
+          <p class="text-xs sm:text-sm text-slate-500 mt-1">Potensi pendapatan tiap bulannya (Rp)</p>
+        </div>
+        <div>
+          <div class="w-10 h-1 bg-[#E52020] rounded-full mb-3"></div>
+          <div class="text-3xl sm:text-4xl font-extrabold text-slate-900">100 <span class="text-[#E52020]">%</span></div>
+          <p class="text-xs sm:text-sm text-slate-500 mt-1">Biaya admin transaksi murni untuk Mitra</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== 4. SECTION PRODUK & LAYANAN ==================== -->
+  <section id="produk-layanan" class="py-20 bg-white border-t border-slate-100">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center max-w-2xl mx-auto mb-14">
+        <span class="inline-block px-4 py-1 rounded-full bg-red-50 border border-red-200 text-[#E52020] text-xs font-semibold mb-4">
+          Produk &amp; Layanan
+        </span>
+        <h2 class="text-3xl sm:text-4xl font-extrabold text-slate-900 leading-tight mb-4">
+          Satu Platform, Segala Solusi<br />
+          Transaksi Finansial <span class="text-[#E52020] italic">Anda</span>
+        </h2>
+        <p class="text-xs sm:text-sm text-slate-500 leading-relaxed">
+          Asterlink menghadirkan ekosistem keuangan digital terintegrasi untuk mendukung bisnis dan kebutuhan harian. Mulai dari Mini ATM, PPOB, QRIS nasional, dan sistem POS merchant. Semua transaksi kini jadi lebih cepat, aman, dan praktis dalam satu platform.
+        </p>
+      </div>
+
+      <!-- Grid 3 Kolom -->
+      <div class="grid grid-cols-1 lg:grid-cols-3 gap-6 items-center">
+        
+        <!-- Kiri: Mini ATM & QRIS -->
+        <div class="space-y-6">
+          <div class="p-6 rounded-2xl border border-red-200 bg-white hover:shadow-lg transition-shadow">
+            <div class="flex items-center gap-3 mb-2">
+              <div class="w-8 h-8 rounded-lg bg-red-50 text-[#E52020] flex items-center justify-center font-bold text-xs">ATM</div>
+              <h3 class="text-base font-bold text-slate-900">Mini ATM</h3>
+            </div>
+            <p class="text-xs text-slate-500 leading-relaxed">
+              Layanan transaksi keuangan berbasis mesin EDC untuk kebutuhan transaksi masyarakat sehari-hari.
+            </p>
+          </div>
+
+          <div class="p-6 rounded-2xl border border-red-200 bg-white hover:shadow-lg transition-shadow">
+            <div class="flex items-center gap-3 mb-2">
+              <div class="w-8 h-8 rounded-lg bg-red-50 text-[#E52020] flex items-center justify-center font-bold text-xs">QR</div>
+              <h3 class="text-base font-bold text-slate-900">QRIS</h3>
+            </div>
+            <p class="text-xs text-slate-500 leading-relaxed">
+              Sistem pembayaran cashless berbasis QR nasional.
+            </p>
+          </div>
+        </div>
+
+        <!-- Tengah: Foto Tangan Memegang Mesin EDC -->
+        <div class="flex justify-center">
+          <img src="https://placehold.co/360x360/D97706/FFFFFF?text=Tangan+Memegang+Mesin+EDC"
+               alt="Tangan memegang mesin EDC Asterlink"
+               class="w-full max-w-xs sm:max-w-sm rounded-3xl shadow-xl object-cover border-4 border-slate-100" />
+        </div>
+
+        <!-- Kanan: PPOB & Point Of Sale -->
+        <div class="space-y-6">
+          <div class="p-6 rounded-2xl border border-red-200 bg-white hover:shadow-lg transition-shadow">
+            <div class="flex items-center gap-3 mb-2">
+              <div class="w-8 h-8 rounded-lg bg-red-50 text-[#E52020] flex items-center justify-center font-bold text-xs">PPOB</div>
+              <h3 class="text-base font-bold text-slate-900">PPOB</h3>
+            </div>
+            <p class="text-xs text-slate-500 leading-relaxed">
+              Layanan pembayaran digital seperti listrik, pulsa, paket data, BPJS hingga pembayaran lainnya.
+            </p>
+          </div>
+
+          <div class="p-6 rounded-2xl border border-red-200 bg-white hover:shadow-lg transition-shadow">
+            <div class="flex items-center gap-3 mb-2">
+              <div class="w-8 h-8 rounded-lg bg-red-50 text-[#E52020] flex items-center justify-center font-bold text-xs">POS</div>
+              <h3 class="text-base font-bold text-slate-900">Point Of Sale</h3>
+            </div>
+            <p class="text-xs text-slate-500 leading-relaxed">
+              Sistem kasir dan pencatatan transaksi merchant hingga laporan terintegrasi.
+            </p>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== 5. SECTION KEMITRAAN ==================== -->
+  <section id="kemitraan" class="py-20 bg-slate-50">
+    <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center max-w-2xl mx-auto mb-12">
+        <span class="inline-block px-4 py-1 rounded-full bg-red-50 border border-red-200 text-[#E52020] text-xs font-semibold mb-4">
+          Kemitraan
+        </span>
+        <h2 class="text-3xl sm:text-4xl font-extrabold text-slate-900 leading-tight mb-3">
+          Daftar Jadi Mitra,<br />
+          Siap Raih <span class="text-[#E52020] italic">Untung!</span>
+        </h2>
+        <p class="text-xs sm:text-sm text-slate-500">
+          Bergabung menjadi Mitra Asterlink dan buka akses ke berbagai keuntungan eksklusif — mulai dari komisi menarik, dukungan penuh, hingga peluang memperluas jaringan bisnis Anda.
+        </p>
+      </div>
+
+      <!-- Kartu Toko dengan Atap Kanopi Merah-Putih -->
+      <div class="rounded-3xl bg-white shadow-xl border border-slate-200 overflow-hidden">
+        <!-- Kanopi Bergaris Merah-Putih -->
+        <div class="h-10 sm:h-12 canopy-stripes border-b-4 border-red-700/20"></div>
+
+        <div class="p-6 sm:p-10 grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+          <!-- Kiri: Pria Berbaju Merah dengan Badge Kuning 5jt -->
+          <div class="lg:col-span-4 flex justify-center">
+            <div class="relative">
+              <img src="https://placehold.co/260x320/F8FAFC/090E2C?text=Mitra+Asterlink"
+                   alt="Mitra Asterlink berbaju merah"
+                   class="w-56 h-72 object-cover rounded-2xl border border-slate-200" />
+              <div class="absolute -top-3 -right-3 w-20 h-20 rounded-full bg-amber-400 text-slate-900 flex flex-col items-center justify-center shadow-lg border-2 border-white">
+                <span class="text-[10px] font-semibold">Profit Sampai</span>
+                <span class="text-lg font-extrabold leading-none">5jt</span>
+                <span class="text-[9px] font-medium">per bulan</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Kanan: 6 Poin Keuntungan -->
+          <div class="lg:col-span-8 grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div class="p-4 rounded-xl border border-slate-200 bg-slate-50/70 flex items-start gap-3">
+              <span class="text-[#E52020] font-bold text-sm">✓</span>
+              <span class="text-xs sm:text-sm font-semibold text-slate-800">Fee Admin Transaksi 100% Milik Mitra</span>
+            </div>
+            <div class="p-4 rounded-xl border border-slate-200 bg-slate-50/70 flex items-start gap-3">
+              <span class="text-[#E52020] font-bold text-sm">✓</span>
+              <span class="text-xs sm:text-sm font-semibold text-slate-800">Tanpa Biaya Bulanan, Mesin Jadi Hak Milik</span>
+            </div>
+            <div class="p-4 rounded-xl border border-slate-200 bg-slate-50/70 flex items-start gap-3">
+              <span class="text-[#E52020] font-bold text-sm">✓</span>
+              <span class="text-xs sm:text-sm font-semibold text-slate-800">Tanpa Perlu Persetujuan BI Checking</span>
+            </div>
+            <div class="p-4 rounded-xl border border-slate-200 bg-slate-50/70 flex items-start gap-3">
+              <span class="text-[#E52020] font-bold text-sm">✓</span>
+              <span class="text-xs sm:text-sm font-semibold text-slate-800">Potensi Program Referral 1% Mitra Get Mitra</span>
+            </div>
+            <div class="p-4 rounded-xl border border-slate-200 bg-slate-50/70 flex items-start gap-3">
+              <span class="text-[#E52020] font-bold text-sm">✓</span>
+              <span class="text-xs sm:text-sm font-semibold text-slate-800">Bebas dari Target Bulanan dan Modal Fleksibel</span>
+            </div>
+            <div class="p-4 rounded-xl border border-slate-200 bg-slate-50/70 flex items-start gap-3">
+              <span class="text-[#E52020] font-bold text-sm">✓</span>
+              <span class="text-xs sm:text-sm font-semibold text-slate-800">Ratusan Fitur Transaksi Siap Layani Pelanggan</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== 6. SECTION TESTIMONI ==================== -->
+  <section class="py-20 bg-white">
+    <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center mb-12">
+        <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900">
+          Dengar Kisah <span class="text-[#E52020] italic">Kesuksesan</span> Mereka
+        </h2>
+        <p class="text-xs sm:text-sm text-slate-500 mt-2">Kini giliran Anda temukan alasan memulai masa depan bersama Asterlink!</p>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+        <!-- Kiri: 3 Kartu Daftar Mitra -->
+        <div class="lg:col-span-5 space-y-3" id="testimonial-list">
+          <button type="button" data-index="0" class="testimonial-btn w-full text-left p-4 rounded-2xl bg-[#090E2C] text-white flex items-center gap-4 shadow-md transition-all">
+            <img src="https://placehold.co/56x56/E52020/FFFFFF?text=TJ" alt="Toko Juju" class="w-12 h-12 rounded-xl object-cover" />
+            <div>
+              <h4 class="text-sm font-bold">Toko Juju</h4>
+              <p class="text-xs text-slate-300">Banyumas, Jawa Tengah</p>
+            </div>
+          </button>
+
+          <button type="button" data-index="1" class="testimonial-btn w-full text-left p-4 rounded-2xl bg-slate-100 text-slate-800 hover:bg-slate-200 flex items-center gap-4 transition-all">
+            <img src="https://placehold.co/56x56/090E2C/FFFFFF?text=TB" alt="Toko Bamar" class="w-12 h-12 rounded-xl object-cover" />
+            <div>
+              <h4 class="text-sm font-bold">Toko Bamar</h4>
+              <p class="text-xs text-slate-500">Cilacap, Jawa Tengah</p>
+            </div>
+          </button>
+
+          <button type="button" data-index="2" class="testimonial-btn w-full text-left p-4 rounded-2xl bg-slate-100 text-slate-800 hover:bg-slate-200 flex items-center gap-4 transition-all">
+            <img src="https://placehold.co/56x56/2E74B5/FFFFFF?text=SC" alt="Shakila Cell" class="w-12 h-12 rounded-xl object-cover" />
+            <div>
+              <h4 class="text-sm font-bold">Shakila Cell</h4>
+              <p class="text-xs text-slate-500">Cilacap, Jawa Tengah</p>
+            </div>
+          </button>
+        </div>
+
+        <!-- Kanan: Kartu Merah Gradasi Testimoni -->
+        <div class="lg:col-span-7">
+          <div class="rounded-3xl bg-gradient-to-br from-[#B91C1C] to-[#E52020] p-8 text-white shadow-xl relative overflow-hidden min-h-[240px] flex flex-col justify-between">
+            <div class="text-4xl font-serif text-white/30 leading-none">“</div>
+            <p id="testimonial-quote" class="text-base sm:text-lg font-semibold leading-relaxed my-4">
+              Asterlink membantu banget karena daerah sini tidak ada ATM. Warga sering mampir buat tarik tunai sama transfer.
+            </p>
+            <div class="flex items-center justify-between pt-4 border-t border-white/20">
+              <div>
+                <p id="testimonial-author" class="text-sm font-bold">Toko Juju</p>
+                <p id="testimonial-location" class="text-xs text-red-100">Banyumas, Jawa Tengah</p>
+              </div>
+              <span class="text-xs bg-white/20 px-3 py-1 rounded-full font-medium">Mitra Terverifikasi</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== 7. SECTION TIGA LANGKAH MUDAH ==================== -->
+  <section id="cara-kerja" class="py-20 bg-slate-50">
+    <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-12">
+        <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900">
+          Tiga Langkah Mudah<br />
+          Raih Peluang <span class="text-[#E52020] italic">Gemilang</span>
+        </h2>
+        <p class="text-xs sm:text-sm text-slate-500 max-w-md">
+          Jangan lewatkan peluang gemilang untuk memajukan usaha Anda. Daftar sekarang dan ubah setiap transaksi harian menjadi keuntungan yang melimpah!
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-10">
+        <!-- Langkah 01 -->
+        <div class="rounded-2xl bg-[#090E2C] text-white overflow-hidden shadow-lg">
+          <img src="https://placehold.co/360x200/1E293B/FFFFFF?text=01+Isi+Formulir" alt="Isi Formulir Registrasi" class="w-full h-44 object-cover" />
+          <div class="p-5 flex items-center gap-3">
+            <span class="w-8 h-8 rounded-full bg-[#E52020] text-white text-xs font-bold flex items-center justify-center shrink-0">01</span>
+            <h3 class="text-sm font-bold">Isi Formulir Registrasi</h3>
+          </div>
+        </div>
+
+        <!-- Langkah 02 -->
+        <div class="rounded-2xl bg-[#090E2C] text-white overflow-hidden shadow-lg">
+          <img src="https://placehold.co/360x200/1E293B/FFFFFF?text=02+Verifikasi+Data" alt="Verifikasi Data" class="w-full h-44 object-cover" />
+          <div class="p-5 flex items-center gap-3">
+            <span class="w-8 h-8 rounded-full bg-[#E52020] text-white text-xs font-bold flex items-center justify-center shrink-0">02</span>
+            <h3 class="text-sm font-bold">Verifikasi Data</h3>
+          </div>
+        </div>
+
+        <!-- Langkah 03 -->
+        <div class="rounded-2xl bg-[#090E2C] text-white overflow-hidden shadow-lg">
+          <img src="https://placehold.co/360x200/1E293B/FFFFFF?text=03+Aktivasi+%26+Siap+Mulai" alt="Aktivasi & Siap Mulai" class="w-full h-44 object-cover" />
+          <div class="p-5 flex items-center gap-3">
+            <span class="w-8 h-8 rounded-full bg-[#E52020] text-white text-xs font-bold flex items-center justify-center shrink-0">03</span>
+            <h3 class="text-sm font-bold">Aktivasi &amp; Siap Mulai</h3>
+          </div>
+        </div>
+      </div>
+
+      <div class="text-center">
+        <a href="https://wa.me/6285353730891?text=Halo%20Asterlink%2C%20saya%20ingin%20bergabung%20menjadi%20mitra"
+           target="_blank"
+           rel="noopener noreferrer"
+           class="inline-block px-8 py-3 rounded-full bg-[#E52020] hover:bg-red-700 text-white text-sm font-semibold shadow-lg shadow-red-600/20 transition-all">
+          Gabung Sekarang
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== 8. SECTION FAQ ==================== -->
+  <section id="faq" class="py-20 bg-white">
+    <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-start">
+        
+        <!-- Kiri: Accordion Interaktif -->
+        <div class="lg:col-span-7 space-y-3" id="faq-accordion">
+          <!-- Item 1 (Terbuka Default) -->
+          <div class="faq-item rounded-2xl border border-slate-200 overflow-hidden">
+            <button type="button" class="faq-header w-full px-5 py-4 text-left text-sm font-bold bg-[#E52020] text-white flex items-center justify-between">
+              <span>Apakah itu Mitra Asterlink?</span>
+              <span class="faq-icon text-lg leading-none">−</span>
+            </button>
+            <div class="faq-body px-5 py-4 text-xs sm:text-sm text-slate-600 bg-white leading-relaxed">
+              Mitra Asterlink adalah orang atau badan usaha yang bekerja sama dengan Asterlink untuk menyediakan layanan pembayaran digital di Indonesia, termasuk pembayaran tagihan, pengiriman uang, pembelian pulsa, dan lainnya.
+            </div>
+          </div>
+
+          <!-- Item 2 -->
+          <div class="faq-item rounded-2xl border border-slate-200 overflow-hidden">
+            <button type="button" class="faq-header w-full px-5 py-4 text-left text-sm font-semibold bg-slate-50 text-slate-800 hover:bg-slate-100 flex items-center justify-between">
+              <span>Apakah itu EDC?</span>
+              <span class="faq-icon text-lg leading-none">+</span>
+            </button>
+            <div class="faq-body hidden px-5 py-4 text-xs sm:text-sm text-slate-600 bg-white leading-relaxed">
+              EDC (Electronic Data Capture) adalah perangkat mesin transaksi elektronik yang digunakan untuk memproses pembayaran kartu, tarik tunai, transfer, dan berbagai transaksi keuangan digital secara aman.
+            </div>
+          </div>
+
+          <!-- Item 3 -->
+          <div class="faq-item rounded-2xl border border-slate-200 overflow-hidden">
+            <button type="button" class="faq-header w-full px-5 py-4 text-left text-sm font-semibold bg-slate-50 text-slate-800 hover:bg-slate-100 flex items-center justify-between">
+              <span>Apa itu EDC Asterlink &amp; apa manfaatnya?</span>
+              <span class="faq-icon text-lg leading-none">+</span>
+            </button>
+            <div class="faq-body hidden px-5 py-4 text-xs sm:text-sm text-slate-600 bg-white leading-relaxed">
+              EDC Asterlink adalah mesin transaksi multifungsi milik Mitra (tanpa biaya bulanan) yang memungkinkan Anda membuka layanan Mini ATM, PPOB, QRIS, dan POS dengan keuntungan biaya admin 100% milik Mitra.
+            </div>
+          </div>
+
+          <!-- Item 4 -->
+          <div class="faq-item rounded-2xl border border-slate-200 overflow-hidden">
+            <button type="button" class="faq-header w-full px-5 py-4 text-left text-sm font-semibold bg-slate-50 text-slate-800 hover:bg-slate-100 flex items-center justify-between">
+              <span>Berapa modal awal yang saya butuhkan untuk menjadi Mitra Asterlink?</span>
+              <span class="faq-icon text-lg leading-none">+</span>
+            </button>
+            <div class="faq-body hidden px-5 py-4 text-xs sm:text-sm text-slate-600 bg-white leading-relaxed">
+              Modal awal sangat ringan dan fleksibel sesuai kebutuhan usaha Anda. Hubungi tim kami melalui WhatsApp +62 853-5373-0891 untuk informasi paket kemitraan terbaru.
+            </div>
+          </div>
+
+          <div class="pt-2">
+            <a href="https://wa.me/6285353730891?text=Halo%20Asterlink%2C%20saya%20ingin%20bergabung%20menjadi%20mitra"
+               target="_blank"
+               rel="noopener noreferrer"
+               class="inline-flex items-center gap-1.5 text-xs font-bold text-[#E52020] hover:underline">
+              <span>Lihat Lebih Banyak</span>
+              <span>→</span>
+            </a>
+          </div>
+        </div>
+
+        <!-- Kanan: Judul FAQ, Foto Agen & Kartu Kontak Mengambang -->
+        <div class="lg:col-span-5">
+          <span class="inline-block px-4 py-1 rounded-full bg-red-50 border border-red-200 text-[#E52020] text-xs font-semibold mb-3">
+            FAQ
+          </span>
+          <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900 mb-2">
+            Hal yang Sering <span class="text-[#E52020] italic">Ditanyakan</span>
+          </h2>
+          <p class="text-xs sm:text-sm text-slate-500 mb-6">
+            Punya pertanyaan seputar kemitraan kami? Kami punya jawabannya!
+          </p>
+
+          <div class="relative">
+            <img src="https://placehold.co/400x240/F1F5F9/090E2C?text=Customer+Service+Asterlink"
+                 alt="Tim Layanan Mitra Asterlink"
+                 class="w-full h-52 object-cover rounded-2xl shadow-md" />
+
+            <!-- Kartu Kontak Gelap Mengambang -->
+            <a href="https://wa.me/6285353730891?text=Halo%20Asterlink%2C%20saya%20ingin%20bergabung%20menjadi%20mitra"
+               target="_blank"
+               rel="noopener noreferrer"
+               class="absolute -bottom-5 left-4 right-4 sm:right-auto sm:w-72 bg-[#090E2C] hover:bg-slate-900 text-white p-3.5 rounded-2xl shadow-xl flex items-center gap-3.5 border border-white/10 transition-transform hover:-translate-y-0.5">
+              <div class="w-10 h-10 rounded-full bg-[#E52020] flex items-center justify-center shrink-0">
+                <svg class="w-5 h-5 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z" />
+                </svg>
+              </div>
+              <div>
+                <span class="block text-[11px] text-slate-300">Kontak Kami</span>
+                <span class="text-sm font-bold tracking-wide">+62 853-5373-0891</span>
+              </div>
+            </a>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== 9. SECTION BLOG ==================== -->
+  <section id="blog" class="py-20 bg-white border-t border-slate-100">
+    <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center max-w-2xl mx-auto mb-12">
+        <span class="inline-block px-4 py-1 rounded-full bg-red-50 border border-red-200 text-[#E52020] text-xs font-semibold mb-3">
+          Blog
+        </span>
+        <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900">
+          Berita, Tips, &amp; Informasi<br />
+          untuk <span class="text-[#E52020] italic">Usaha Anda</span>
+        </h2>
+        <p class="text-xs sm:text-sm text-slate-500 mt-2">Perluas wawasanmu seputar dunia usaha dan bisnis.</p>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-8">
+        <!-- Artikel 1 -->
+        <article class="group">
+          <img src="https://placehold.co/360x220/FEE2E2/E52020?text=Sistem+Pre+Order" alt="Sistem Pre Order" class="w-full h-44 object-cover rounded-2xl mb-4" />
+          <h3 class="text-sm font-bold text-slate-900 group-hover:text-[#E52020] transition-colors mb-1">
+            Cara Menerapkan Sistem Jualan Pre Order agar Untung Maksimal
+          </h3>
+          <p class="text-[11px] text-[#E52020] font-medium mb-2">December 8, 2026</p>
+          <p class="text-xs text-slate-500 line-clamp-2">
+            Asterlink - Pernah nggak sih kamu kepikiran gimana caranya jualan tanpa harus keluar modal besar di awal?
+          </p>
+        </article>
+
+        <!-- Artikel 2 -->
+        <article class="group">
+          <img src="https://placehold.co/360x220/E0F2FE/2E74B5?text=Payment+Gateway" alt="Payment Gateway" class="w-full h-44 object-cover rounded-2xl mb-4" />
+          <h3 class="text-sm font-bold text-slate-900 group-hover:text-[#E52020] transition-colors mb-1">
+            Manfaat Payment Gateway untuk Bisnis Online Anda
+          </h3>
+          <p class="text-[11px] text-[#E52020] font-medium mb-2">December 7, 2026</p>
+          <p class="text-xs text-slate-500 line-clamp-2">
+            Asterlink - Pernah nggak sih kamu kelelahan mencocokkan satu per satu bukti transfer dari pelanggan?
+          </p>
+        </article>
+
+        <!-- Artikel 3 -->
+        <article class="group">
+          <img src="https://placehold.co/360x220/F1F5F9/090E2C?text=SOP+Kasir+Retail" alt="SOP Kasir Retail" class="w-full h-44 object-cover rounded-2xl mb-4" />
+          <h3 class="text-sm font-bold text-slate-900 group-hover:text-[#E52020] transition-colors mb-1">
+            Cara Membuat SOP Kasir Toko Retail untuk Bisnis Anda
+          </h3>
+          <p class="text-[11px] text-[#E52020] font-medium mb-2">December 4, 2026</p>
+          <p class="text-xs text-slate-500 line-clamp-2">
+            Asterlink - Pernah nggak sih kamu ngalamin selisih kas di akhir hari padahal semua transaksi tercatat?
+          </p>
+        </article>
+      </div>
+
+      <div class="text-center">
+        <a href="#blog" class="inline-flex items-center gap-1.5 text-xs font-bold text-[#E52020] hover:underline">
+          <span>Lihat Artikel Lainnya</span>
+          <span>→</span>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== 10. FOOTER ==================== -->
+  <footer id="kontak" class="bg-[#090E2C] bg-grid-pattern text-slate-300 pt-16 pb-8 border-t border-white/10">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid grid-cols-1 md:grid-cols-12 gap-10 pb-12 border-b border-white/10">
+        
+        <!-- Kiri: Logo & Deskripsi -->
+        <div class="md:col-span-5 space-y-4">
+          <div class="flex items-center gap-2.5">
+            <svg class="w-7 h-7 text-[#E52020]" viewBox="0 0 32 32" fill="none">
+              <path d="M16 3L29 27H3L16 3Z" fill="currentColor" />
+              <path d="M16 11L22 23H10L16 11Z" fill="#090E2C" />
+            </svg>
+            <span class="text-xl font-bold tracking-tight text-white">asterlink</span>
+          </div>
+          <p class="text-xs text-slate-400 leading-relaxed max-w-sm">
+            PT Asterlink Indonesia adalah perusahaan jasa teknologi keuangan yang bergerak di bidang penyediaan solusi pembayaran digital berbasis EDC (Electronic Data Capture) dan juga Aplikasi berbasis Mobile Android dan Merupakan Lembaga Non Bank.
+          </p>
+        </div>
+
+        <!-- Tengah: Quick Links -->
+        <div class="md:col-span-3">
+          <h4 class="text-xs font-bold text-[#E52020] uppercase tracking-wider mb-4">Quick Links</h4>
+          <ul class="space-y-2 text-xs">
+            <li><a href="#home" class="hover:text-white transition-colors">Home</a></li>
+            <li><a href="#tentang-kami" class="hover:text-white transition-colors">Tentang Kami</a></li>
+            <li><a href="#produk-layanan" class="hover:text-white transition-colors">Produk &amp; Layanan</a></li>
+            <li><a href="#kemitraan" class="hover:text-white transition-colors">Kemitraan</a></li>
+            <li><a href="#faq" class="hover:text-white transition-colors">FAQ</a></li>
+            <li><a href="#blog" class="hover:text-white transition-colors">Blog</a></li>
+            <li><a href="#kontak" class="hover:text-white transition-colors">Kontak</a></li>
+            <li><a href="https://wa.me/6285353730891?text=Halo%20Asterlink%2C%20saya%20ingin%20bergabung%20menjadi%20mitra" target="_blank" rel="noopener noreferrer" class="hover:text-white transition-colors">Karir</a></li>
+          </ul>
+        </div>
+
+        <!-- Kanan: Kontak Kami -->
+        <div class="md:col-span-4">
+          <h4 class="text-xs font-bold text-[#E52020] uppercase tracking-wider mb-4">Kontak Kami</h4>
+          <ul class="space-y-3 text-xs">
+            <li>
+              <a href="https://wa.me/6285353730891?text=Halo%20Asterlink%2C%20saya%20ingin%20bergabung%20menjadi%20mitra"
+                 target="_blank"
+                 rel="noopener noreferrer"
+                 class="flex items-center gap-2.5 text-white font-semibold hover:text-emerald-400 transition-colors">
+                <span>📞</span>
+                <span>+62 853-5373-0891</span>
+              </a>
+            </li>
+            <li class="flex items-center gap-2.5">
+              <span>🎵</span>
+              <span>@asterlink.id (TikTok)</span>
+            </li>
+            <li class="flex items-center gap-2.5">
+              <span>📷</span>
+              <span>@asterlink.id (Instagram)</span>
+            </li>
+            <li class="flex items-start gap-2.5 text-slate-400 leading-relaxed">
+              <span>📍</span>
+              <span>Golden Boulevard Blok D No. 5 Jl. Raya Serpong Kilometer 7, Lengkong Karya, Kec. Serpong Utara, Kota Tangerang Selatan, Banten 15310</span>
+            </li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- Bawah -->
+      <div class="pt-6 flex flex-col sm:flex-row items-center justify-between gap-4 text-[11px] text-slate-500">
+        <p>&copy;2026 PT Asterlink Indonesia. Hak Cipta Dilindungi</p>
+        <a href="#kontak" class="hover:text-slate-300 transition-colors">Kebijakan Privasi</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ==================== TOMBOL WHATSAPP HIJAU MELAYANG ==================== -->
+  <a href="https://wa.me/6285353730891?text=Halo%20Asterlink%2C%20saya%20ingin%20bergabung%20menjadi%20mitra"
+     target="_blank"
+     rel="noopener noreferrer"
+     aria-label="Chat WhatsApp Asterlink"
+     class="fixed bottom-5 right-5 z-50 w-13 h-13 p-3.5 rounded-full bg-[#25D366] hover:bg-emerald-600 text-white shadow-xl shadow-emerald-600/30 transition-transform hover:scale-110 flex items-center justify-center">
+    <svg class="w-7 h-7 fill-current" viewBox="0 0 24 24">
+      <path d="M12.031 2c-5.516 0-9.969 4.453-9.969 9.969 0 1.766.469 3.484 1.344 5l-1.406 5.156 5.281-1.375c1.469.797 3.109 1.219 4.75 1.219 5.516 0 9.969-4.453 9.969-9.969S17.547 2 12.031 2zm5.813 14.125c-.25.703-1.438 1.344-2 1.422-.516.078-1.172.109-1.891-.125-.438-.141-1-.328-1.719-.641-3.031-1.313-5-4.375-5.156-4.578-.156-.203-1.234-1.641-1.234-3.125s.781-2.219 1.063-2.516c.281-.297.609-.375.813-.375s.406 0 .578.016c.188.016.438-.078.688.516.25.609.859 2.094.938 2.25.078.156.125.344.016.547-.109.203-.156.344-.313.516-.156.172-.328.391-.469.516-.156.141-.313.297-.141.594.172.297.766 1.266 1.641 2.047 1.125 1 2.078 1.313 2.375 1.469.297.156.469.125.641-.078.172-.203.75-.875.953-1.172.203-.297.406-.25.672-.141.266.109 1.703.813 2 .953.297.141.484.219.563.344.078.125.078.719-.172 1.422z"/>
+    </svg>
+  </a>
+
+  <!-- ==================== JAVASCRIPT INTERAKTIF ==================== -->
+  <script>
+    // 1. Mobile Menu Toggle
+    const mobileBtn = document.getElementById('mobile-menu-btn');
+    const mobileMenu = document.getElementById('mobile-menu');
+    const iconOpen = document.getElementById('icon-open');
+    const iconClose = document.getElementById('icon-close');
+
+    mobileBtn.addEventListener('click', () => {
+      mobileMenu.classList.toggle('hidden');
+      iconOpen.classList.toggle('hidden');
+      iconClose.classList.toggle('hidden');
+    });
+
+    document.querySelectorAll('.mobile-link').forEach((link) => {
+      link.addEventListener('click', () => {
+        mobileMenu.classList.add('hidden');
+        iconOpen.classList.remove('hidden');
+        iconClose.classList.add('hidden');
+      });
+    });
+
+    // 2. Testimoni Switcher
+    const testimonials = [
+      {
+        author: 'Toko Juju',
+        location: 'Banyumas, Jawa Tengah',
+        quote: 'Asterlink membantu banget karena daerah sini tidak ada ATM. Warga sering mampir buat tarik tunai sama transfer.'
+      },
+      {
+        author: 'Toko Bamar',
+        location: 'Cilacap, Jawa Tengah',
+        quote: 'Sejak pakai EDC Asterlink, omzet warung naik drastis. Pelanggan senang karena bisa bayar listrik, pulsa, dan tarik tunai di satu tempat.'
+      },
+      {
+        author: 'Shakila Cell',
+        location: 'Cilacap, Jawa Tengah',
+        quote: 'Proses pendaftarannya cepat, tidak ada target bulanan, dan biaya adminnya 100% buat mitra. Sangat membantu usaha konter saya!'
+      }
+    ];
+
+    const testimonialBtns = document.querySelectorAll('.testimonial-btn');
+    const quoteEl = document.getElementById('testimonial-quote');
+    const authorEl = document.getElementById('testimonial-author');
+    const locationEl = document.getElementById('testimonial-location');
+
+    testimonialBtns.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const idx = parseInt(btn.getAttribute('data-index'), 10);
+        const data = testimonials[idx];
+
+        quoteEl.textContent = data.quote;
+        authorEl.textContent = data.author;
+        locationEl.textContent = data.location;
+
+        testimonialBtns.forEach((b) => {
+          b.classList.remove('bg-[#090E2C]', 'text-white', 'shadow-md');
+          b.classList.add('bg-slate-100', 'text-slate-800');
+        });
+        btn.classList.remove('bg-slate-100', 'text-slate-800');
+        btn.classList.add('bg-[#090E2C]', 'text-white', 'shadow-md');
+      });
+    });
+
+    // 3. FAQ Accordion
+    const faqItems = document.querySelectorAll('.faq-item');
+    faqItems.forEach((item) => {
+      const header = item.querySelector('.faq-header');
+      const body = item.querySelector('.faq-body');
+      const icon = item.querySelector('.faq-icon');
+
+      header.addEventListener('click', () => {
+        const isOpen = !body.classList.contains('hidden');
+
+        // Tutup semua item terlebih dahulu
+        faqItems.forEach((other) => {
+          other.querySelector('.faq-body').classList.add('hidden');
+          const otherHeader = other.querySelector('.faq-header');
+          otherHeader.classList.remove('bg-[#E52020]', 'text-white', 'font-bold');
+          otherHeader.classList.add('bg-slate-50', 'text-slate-800', 'font-semibold');
+          other.querySelector('.faq-icon').textContent = '+';
+        });
+
+        // Jika sebelumnya tertutup, buka item ini
+        if (!isOpen) {
+          body.classList.remove('hidden');
+          header.classList.remove('bg-slate-50', 'text-slate-800', 'font-semibold');
+          header.classList.add('bg-[#E52020]', 'text-white', 'font-bold');
+          icon.textContent = '−';
+        }
+      });
+    });
+  </script>
+</body>
+</html>
