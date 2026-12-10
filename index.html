@@ -53,6 +53,59 @@
 </head>
 <body class="font-sans bg-white text-slate-800 antialiased selection:bg-[#E52020] selection:text-white">
 
+  <!-- ==================== 0. SPANDUK BERUBAH-UBAH (TOP ANNOUNCEMENT BANNER) ==================== -->
+  <div id="top-announcement-bar" style="background: linear-gradient(90deg, #090E2C 0%, #1D4ED8 55%, #090E2C 100%);" class="w-full text-white border-b border-white/15 relative z-50 transition-all duration-500">
+    <div class="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8 h-11 sm:h-12 flex items-center justify-between gap-2 text-xs">
+      
+      <!-- Tombol Slide Sebelumnya -->
+      <button id="banner-prev-btn"
+              type="button"
+              aria-label="Spanduk sebelumnya"
+              class="p-1.5 rounded-full text-white/80 hover:text-white hover:bg-white/15 transition-colors shrink-0">
+        <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7" />
+        </svg>
+      </button>
+
+      <!-- Konten Spanduk yang Bisa Diklik Langsung -->
+      <a id="top-banner-link"
+         href="https://wa.me/6285353730891?text=Halo%20Asterlink%2C%20saya%20ingin%20bergabung%20menjadi%20mitra"
+         target="_blank"
+         rel="noopener noreferrer"
+         class="flex-1 flex items-center justify-center gap-2 sm:gap-2.5 truncate py-1 group cursor-pointer">
+        <span id="top-banner-badge" class="px-2 py-0.5 rounded-full bg-[#E52020] text-white text-[10px] font-bold uppercase tracking-wider shrink-0 shadow-sm">
+          Baru
+        </span>
+        <span id="top-banner-text" class="text-[11px] sm:text-xs font-medium text-white group-hover:underline truncate">
+          Wajah Baru Asterlink Hadir! Klik di sini untuk daftar Mitra &amp; raih potensi untung hingga 5jt/bulan
+        </span>
+        <span class="hidden md:inline-flex items-center gap-1 text-[11px] font-semibold text-amber-300 group-hover:translate-x-0.5 transition-transform shrink-0">
+          <span>Chat WA</span>
+          <span>→</span>
+        </span>
+      </a>
+
+      <!-- Indikator Titik & Tombol Slide Berikutnya -->
+      <div class="flex items-center gap-1.5 shrink-0">
+        <div id="banner-dots" class="hidden sm:flex items-center gap-1 mr-1">
+          <button type="button" data-banner-idx="0" aria-label="Spanduk 1" class="banner-dot w-3 h-1.5 rounded-full bg-[#E52020] transition-all"></button>
+          <button type="button" data-banner-idx="1" aria-label="Spanduk 2" class="banner-dot w-1.5 h-1.5 rounded-full bg-white/40 hover:bg-white/70 transition-all"></button>
+          <button type="button" data-banner-idx="2" aria-label="Spanduk 3" class="banner-dot w-1.5 h-1.5 rounded-full bg-white/40 hover:bg-white/70 transition-all"></button>
+        </div>
+
+        <button id="banner-next-btn"
+                type="button"
+                aria-label="Spanduk berikutnya"
+                class="p-1.5 rounded-full text-white/80 hover:text-white hover:bg-white/15 transition-colors">
+          <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7" />
+          </svg>
+        </button>
+      </div>
+
+    </div>
+  </div>
+
   <!-- ==================== 1. NAVBAR ==================== -->
   <header class="sticky top-0 z-50 w-full bg-[#090E2C] border-b border-white/10">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -60,7 +113,11 @@
         
         <!-- Kiri: Logo Merah Segitiga + Teks Putih 'asterlink' -->
         <a href="#home" class="flex items-center gap-2.5 group">
-          <svg class="w-7 h-7 text-[#E52020] transition-transform group-hover:scale-105" viewBox="0 0 32 32" fill="none">
+          <img src="https://asterlink.id/wp-content/uploads/2026/06/asterLinkLogo.webp"
+               onerror="this.style.display='none'; this.nextElementSibling.style.display='block';"
+               alt="Logo Asterlink"
+               class="h-8 w-auto object-contain transition-transform group-hover:scale-105" />
+          <svg class="hidden w-7 h-7 text-[#E52020] transition-transform group-hover:scale-105" viewBox="0 0 32 32" fill="none">
             <path d="M16 3L29 27H3L16 3Z" fill="currentColor" />
             <path d="M16 11L22 23H10L16 11Z" fill="#090E2C" />
           </svg>
@@ -148,10 +205,11 @@
         <!-- Kanan: Ilustrasi Agen Memegang Mesin EDC -->
         <div class="lg:col-span-5 flex justify-center lg:justify-end">
           <div class="relative w-72 sm:w-80 lg:w-96">
-            <img src="https://placehold.co/420x400/1E5A96/FFFFFF?text=Agen+Mitra+Asterlink+%26+Mesin+EDC"
-                 onerror="this.src='https://placehold.co/420x400/1E5A96/FFFFFF?text=Mitra+Asterlink'"
+            <img src="https://asterlink.id/wp-content/uploads/2026/07/Frame-1171275633.webp"
+                 onerror="this.src='https://asterlink.id/wp-content/uploads/2026/08/frameVideo3.webp'"
                  alt="Agen Mitra Asterlink memegang mesin EDC biru-putih"
-                 class="w-full h-auto rounded-3xl shadow-2xl border-4 border-white/20 object-cover" />
+                 loading="lazy"
+                 class="w-full h-auto rounded-3xl shadow-2xl border-4 border-white/20 object-cover bg-white" />
             <!-- Badge EDC Melayang -->
             <div class="absolute -bottom-4 -left-4 bg-white rounded-2xl p-3 shadow-xl border border-slate-100 flex items-center gap-3">
               <div class="w-10 h-10 rounded-xl bg-blue-600 flex items-center justify-center text-white font-bold text-xs">EDC</div>
@@ -173,11 +231,11 @@
       <!-- Sisi Kiri: Kotak Merah-Biru Mesin EDC -->
       <div class="md:col-span-3 rounded-xl bg-gradient-to-br from-[#8B0000] via-[#B21818] to-[#090E2C] p-4 text-white flex items-center justify-center min-h-[100px] shadow-inner">
         <div class="text-center">
-          <div class="w-9 h-9 mx-auto mb-1.5 rounded-full bg-white/20 flex items-center justify-center">
-            <svg class="w-5 h-5 text-white" fill="currentColor" viewBox="0 0 24 24">
-              <path d="M8 5v14l11-7z" />
-            </svg>
-          </div>
+          <img src="https://asterlink.id/wp-content/uploads/2026/06/asterLinkLogo.webp"
+               onerror="this.style.display='none';"
+               alt="Logo EDC Asterlink"
+               loading="lazy"
+               class="w-9 h-9 mx-auto mb-1.5 rounded-full bg-white/95 p-1.5 object-contain" />
           <span class="text-xs font-bold tracking-wide">EDC asterlink</span>
         </div>
       </div>
@@ -253,11 +311,12 @@
 
         <!-- Kanan: Kolase Foto Agen/Mitra -->
         <div class="lg:col-span-6">
-          <div class="grid grid-cols-2 gap-4">
-            <img src="https://placehold.co/300x260/F1F5F9/090E2C?text=Mitra+Asterlink+1" alt="Mitra Asterlink" class="w-full h-48 object-cover rounded-2xl shadow-md border border-slate-100" />
-            <img src="https://placehold.co/300x260/FEE2E2/E52020?text=Mitra+Asterlink+2" alt="Agen Asterlink" class="w-full h-48 object-cover rounded-2xl shadow-md border border-slate-100 mt-6" />
-            <img src="https://placehold.co/300x260/E0F2FE/2E74B5?text=Mitra+Asterlink+3" alt="Outlet Mitra" class="w-full h-48 object-cover rounded-2xl shadow-md border border-slate-100 -mt-4" />
-            <img src="https://placehold.co/300x260/F8FAFC/090E2C?text=Mitra+Asterlink+4" alt="Transaksi EDC" class="w-full h-48 object-cover rounded-2xl shadow-md border border-slate-100 mt-2" />
+          <div class="rounded-2xl overflow-hidden shadow-xl border border-slate-100 bg-slate-50 p-2">
+            <img src="https://asterlink.id/wp-content/uploads/2026/07/Frame-1171275633.webp"
+                 onerror="this.src='https://placehold.co/560x420/F1F5F9/090E2C?text=Tentang+Kami+Asterlink'"
+                 alt="Tentang Kami Mitra Asterlink"
+                 loading="lazy"
+                 class="w-full h-auto max-h-[420px] object-contain mx-auto rounded-xl" />
           </div>
         </div>
 
@@ -328,9 +387,11 @@
 
         <!-- Tengah: Foto Tangan Memegang Mesin EDC -->
         <div class="flex justify-center">
-          <img src="https://placehold.co/360x360/D97706/FFFFFF?text=Tangan+Memegang+Mesin+EDC"
+          <img src="https://asterlink.id/wp-content/uploads/2026/08/frameVideo3.webp"
+               onerror="this.src='https://asterlink.id/wp-content/uploads/2026/08/frameVideo2.webp'"
                alt="Tangan memegang mesin EDC Asterlink"
-               class="w-full max-w-xs sm:max-w-sm rounded-3xl shadow-xl object-cover border-4 border-slate-100" />
+               loading="lazy"
+               class="w-full max-w-xs sm:max-w-sm rounded-3xl shadow-xl object-cover border-4 border-slate-100 bg-white" />
         </div>
 
         <!-- Kanan: PPOB & Point Of Sale -->
@@ -385,9 +446,11 @@
           <!-- Kiri: Pria Berbaju Merah dengan Badge Kuning 5jt -->
           <div class="lg:col-span-4 flex justify-center">
             <div class="relative">
-              <img src="https://placehold.co/260x320/F8FAFC/090E2C?text=Mitra+Asterlink"
+              <img src="https://asterlink.id/wp-content/uploads/2026/07/toko-juju.png"
+                   onerror="this.src='https://asterlink.id/wp-content/uploads/2026/08/toko-damar.webp'"
                    alt="Mitra Asterlink berbaju merah"
-                   class="w-56 h-72 object-cover rounded-2xl border border-slate-200" />
+                   loading="lazy"
+                   class="w-56 h-72 object-cover rounded-2xl border border-slate-200 bg-slate-50" />
               <div class="absolute -top-3 -right-3 w-20 h-20 rounded-full bg-amber-400 text-slate-900 flex flex-col items-center justify-center shadow-lg border-2 border-white">
                 <span class="text-[10px] font-semibold">Profit Sampai</span>
                 <span class="text-lg font-extrabold leading-none">5jt</span>
@@ -442,7 +505,11 @@
         <!-- Kiri: 3 Kartu Daftar Mitra -->
         <div class="lg:col-span-5 space-y-3" id="testimonial-list">
           <button type="button" data-index="0" class="testimonial-btn w-full text-left p-4 rounded-2xl bg-[#090E2C] text-white flex items-center gap-4 shadow-md transition-all">
-            <img src="https://placehold.co/56x56/E52020/FFFFFF?text=TJ" alt="Toko Juju" class="w-12 h-12 rounded-xl object-cover" />
+            <img src="https://asterlink.id/wp-content/uploads/2026/07/toko-juju.png"
+                 onerror="this.src='https://placehold.co/56x56/E52020/FFFFFF?text=TJ'"
+                 alt="Toko Juju"
+                 loading="lazy"
+                 class="w-12 h-12 rounded-xl object-cover shrink-0 bg-white" />
             <div>
               <h4 class="text-sm font-bold">Toko Juju</h4>
               <p class="text-xs text-slate-300">Banyumas, Jawa Tengah</p>
@@ -450,15 +517,23 @@
           </button>
 
           <button type="button" data-index="1" class="testimonial-btn w-full text-left p-4 rounded-2xl bg-slate-100 text-slate-800 hover:bg-slate-200 flex items-center gap-4 transition-all">
-            <img src="https://placehold.co/56x56/090E2C/FFFFFF?text=TB" alt="Toko Bamar" class="w-12 h-12 rounded-xl object-cover" />
+            <img src="https://asterlink.id/wp-content/uploads/2026/08/toko-damar.webp"
+                 onerror="this.src='https://placehold.co/56x56/090E2C/FFFFFF?text=TD'"
+                 alt="Toko Damar"
+                 loading="lazy"
+                 class="w-12 h-12 rounded-xl object-cover shrink-0 bg-white" />
             <div>
-              <h4 class="text-sm font-bold">Toko Bamar</h4>
+              <h4 class="text-sm font-bold">Toko Damar</h4>
               <p class="text-xs text-slate-500">Cilacap, Jawa Tengah</p>
             </div>
           </button>
 
           <button type="button" data-index="2" class="testimonial-btn w-full text-left p-4 rounded-2xl bg-slate-100 text-slate-800 hover:bg-slate-200 flex items-center gap-4 transition-all">
-            <img src="https://placehold.co/56x56/2E74B5/FFFFFF?text=SC" alt="Shakila Cell" class="w-12 h-12 rounded-xl object-cover" />
+            <img src="https://asterlink.id/wp-content/uploads/2026/07/Frame-1171275759.webp"
+                 onerror="this.src='https://placehold.co/56x56/2E74B5/FFFFFF?text=SC'"
+                 alt="Shakila Cell"
+                 loading="lazy"
+                 class="w-12 h-12 rounded-xl object-cover shrink-0 bg-white" />
             <div>
               <h4 class="text-sm font-bold">Shakila Cell</h4>
               <p class="text-xs text-slate-500">Cilacap, Jawa Tengah</p>
@@ -502,7 +577,11 @@
       <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-10">
         <!-- Langkah 01 -->
         <div class="rounded-2xl bg-[#090E2C] text-white overflow-hidden shadow-lg">
-          <img src="https://placehold.co/360x200/1E293B/FFFFFF?text=01+Isi+Formulir" alt="Isi Formulir Registrasi" class="w-full h-44 object-cover" />
+          <img src="https://asterlink.id/wp-content/uploads/2026/08/frameVideo1.webp"
+               onerror="this.src='https://placehold.co/360x200/1E293B/FFFFFF?text=Langkah+1'"
+               alt="Langkah 1 - Isi Formulir Registrasi"
+               loading="lazy"
+               class="w-full h-44 object-cover" />
           <div class="p-5 flex items-center gap-3">
             <span class="w-8 h-8 rounded-full bg-[#E52020] text-white text-xs font-bold flex items-center justify-center shrink-0">01</span>
             <h3 class="text-sm font-bold">Isi Formulir Registrasi</h3>
@@ -511,7 +590,11 @@
 
         <!-- Langkah 02 -->
         <div class="rounded-2xl bg-[#090E2C] text-white overflow-hidden shadow-lg">
-          <img src="https://placehold.co/360x200/1E293B/FFFFFF?text=02+Verifikasi+Data" alt="Verifikasi Data" class="w-full h-44 object-cover" />
+          <img src="https://asterlink.id/wp-content/uploads/2026/08/frameVideo2.webp"
+               onerror="this.src='https://placehold.co/360x200/1E293B/FFFFFF?text=Langkah+2'"
+               alt="Langkah 2 - Verifikasi Data"
+               loading="lazy"
+               class="w-full h-44 object-cover" />
           <div class="p-5 flex items-center gap-3">
             <span class="w-8 h-8 rounded-full bg-[#E52020] text-white text-xs font-bold flex items-center justify-center shrink-0">02</span>
             <h3 class="text-sm font-bold">Verifikasi Data</h3>
@@ -520,7 +603,11 @@
 
         <!-- Langkah 03 -->
         <div class="rounded-2xl bg-[#090E2C] text-white overflow-hidden shadow-lg">
-          <img src="https://placehold.co/360x200/1E293B/FFFFFF?text=03+Aktivasi+%26+Siap+Mulai" alt="Aktivasi & Siap Mulai" class="w-full h-44 object-cover" />
+          <img src="https://asterlink.id/wp-content/uploads/2026/08/frameVideo3.webp"
+               onerror="this.src='https://placehold.co/360x200/1E293B/FFFFFF?text=Langkah+3'"
+               alt="Langkah 3 - Aktivasi & Siap Mulai"
+               loading="lazy"
+               class="w-full h-44 object-cover" />
           <div class="p-5 flex items-center gap-3">
             <span class="w-8 h-8 rounded-full bg-[#E52020] text-white text-xs font-bold flex items-center justify-center shrink-0">03</span>
             <h3 class="text-sm font-bold">Aktivasi &amp; Siap Mulai</h3>
@@ -614,9 +701,11 @@
           </p>
 
           <div class="relative">
-            <img src="https://placehold.co/400x240/F1F5F9/090E2C?text=Customer+Service+Asterlink"
+            <img src="https://asterlink.id/wp-content/uploads/2026/07/Frame-1171275759.webp"
+                 onerror="this.src='https://asterlink.id/wp-content/uploads/2026/07/Frame-1171275633.webp'"
                  alt="Tim Layanan Mitra Asterlink"
-                 class="w-full h-52 object-cover rounded-2xl shadow-md" />
+                 loading="lazy"
+                 class="w-full h-52 object-cover rounded-2xl shadow-md bg-slate-50" />
 
             <!-- Kartu Kontak Gelap Mengambang -->
             <a href="https://wa.me/6285353730891?text=Halo%20Asterlink%2C%20saya%20ingin%20bergabung%20menjadi%20mitra"
@@ -657,7 +746,11 @@
       <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-8">
         <!-- Artikel 1 -->
         <article class="group">
-          <img src="https://placehold.co/360x220/FEE2E2/E52020?text=Sistem+Pre+Order" alt="Sistem Pre Order" class="w-full h-44 object-cover rounded-2xl mb-4" />
+          <img src="https://asterlink.id/wp-content/uploads/2026/08/frameVideo1.webp"
+               onerror="this.src='https://asterlink.id/wp-content/uploads/2026/07/toko-juju.png'"
+               alt="Sistem Pre Order"
+               loading="lazy"
+               class="w-full h-44 object-cover rounded-2xl mb-4 bg-slate-50" />
           <h3 class="text-sm font-bold text-slate-900 group-hover:text-[#E52020] transition-colors mb-1">
             Cara Menerapkan Sistem Jualan Pre Order agar Untung Maksimal
           </h3>
@@ -669,7 +762,11 @@
 
         <!-- Artikel 2 -->
         <article class="group">
-          <img src="https://placehold.co/360x220/E0F2FE/2E74B5?text=Payment+Gateway" alt="Payment Gateway" class="w-full h-44 object-cover rounded-2xl mb-4" />
+          <img src="https://asterlink.id/wp-content/uploads/2026/08/frameVideo2.webp"
+               onerror="this.src='https://asterlink.id/wp-content/uploads/2026/08/toko-damar.webp'"
+               alt="Payment Gateway"
+               loading="lazy"
+               class="w-full h-44 object-cover rounded-2xl mb-4 bg-slate-50" />
           <h3 class="text-sm font-bold text-slate-900 group-hover:text-[#E52020] transition-colors mb-1">
             Manfaat Payment Gateway untuk Bisnis Online Anda
           </h3>
@@ -681,7 +778,11 @@
 
         <!-- Artikel 3 -->
         <article class="group">
-          <img src="https://placehold.co/360x220/F1F5F9/090E2C?text=SOP+Kasir+Retail" alt="SOP Kasir Retail" class="w-full h-44 object-cover rounded-2xl mb-4" />
+          <img src="https://asterlink.id/wp-content/uploads/2026/08/frameVideo3.webp"
+               onerror="this.src='https://asterlink.id/wp-content/uploads/2026/07/Frame-1171275759.webp'"
+               alt="SOP Kasir Retail"
+               loading="lazy"
+               class="w-full h-44 object-cover rounded-2xl mb-4 bg-slate-50" />
           <h3 class="text-sm font-bold text-slate-900 group-hover:text-[#E52020] transition-colors mb-1">
             Cara Membuat SOP Kasir Toko Retail untuk Bisnis Anda
           </h3>
@@ -701,6 +802,97 @@
     </div>
   </section>
 
+  <!-- ==================== 9B. GALERI FOTO ==================== -->
+  <section id="galeri-foto" class="py-20 bg-slate-50 border-t border-slate-100">
+    <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center max-w-2xl mx-auto mb-12">
+        <span class="inline-block px-4 py-1 rounded-full bg-red-50 border border-red-200 text-[#E52020] text-xs font-semibold mb-3">
+          Galeri Foto
+        </span>
+        <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900">
+          Dokumentasi <span class="text-[#E52020] italic">Asterlink</span>
+        </h2>
+        <p class="text-xs sm:text-sm text-slate-500 mt-2">
+          Sumber foto: <a href="https://asterlink.id" target="_blank" rel="noopener noreferrer" class="text-[#E52020] font-semibold hover:underline">asterlink.id</a>
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+        <figure class="m-0 p-3 bg-white rounded-2xl border border-slate-200 shadow-sm">
+          <img src="https://asterlink.id/wp-content/uploads/2026/07/Frame-1171275633.webp"
+               onerror="this.src='https://placehold.co/260x220/F1F5F9/090E2C?text=Tentang+Kami'"
+               alt="Tentang Kami"
+               loading="lazy"
+               class="w-full h-48 object-contain rounded-xl bg-slate-50" />
+          <figcaption class="text-center text-xs font-semibold text-slate-700 mt-2.5">Tentang Kami</figcaption>
+        </figure>
+
+        <figure class="m-0 p-3 bg-white rounded-2xl border border-slate-200 shadow-sm">
+          <img src="https://asterlink.id/wp-content/uploads/2026/07/toko-juju.png"
+               onerror="this.src='https://placehold.co/260x220/F1F5F9/090E2C?text=Toko+Juju'"
+               alt="Toko Juju"
+               loading="lazy"
+               class="w-full h-48 object-contain rounded-xl bg-slate-50" />
+          <figcaption class="text-center text-xs font-semibold text-slate-700 mt-2.5">Toko Juju</figcaption>
+        </figure>
+
+        <figure class="m-0 p-3 bg-white rounded-2xl border border-slate-200 shadow-sm">
+          <img src="https://asterlink.id/wp-content/uploads/2026/08/toko-damar.webp"
+               onerror="this.src='https://placehold.co/260x220/F1F5F9/090E2C?text=Toko+Damar'"
+               alt="Toko Damar"
+               loading="lazy"
+               class="w-full h-48 object-contain rounded-xl bg-slate-50" />
+          <figcaption class="text-center text-xs font-semibold text-slate-700 mt-2.5">Toko Damar</figcaption>
+        </figure>
+
+        <figure class="m-0 p-3 bg-white rounded-2xl border border-slate-200 shadow-sm">
+          <img src="https://asterlink.id/wp-content/uploads/2026/07/Frame-1171275759.webp"
+               onerror="this.src='https://placehold.co/260x220/F1F5F9/090E2C?text=Shakila+Cell'"
+               alt="Shakila Cell"
+               loading="lazy"
+               class="w-full h-48 object-contain rounded-xl bg-slate-50" />
+          <figcaption class="text-center text-xs font-semibold text-slate-700 mt-2.5">Shakila Cell</figcaption>
+        </figure>
+
+        <figure class="m-0 p-3 bg-white rounded-2xl border border-slate-200 shadow-sm">
+          <img src="https://asterlink.id/wp-content/uploads/2026/08/frameVideo1.webp"
+               onerror="this.src='https://placehold.co/260x220/F1F5F9/090E2C?text=Langkah+1'"
+               alt="Langkah 1"
+               loading="lazy"
+               class="w-full h-48 object-contain rounded-xl bg-slate-50" />
+          <figcaption class="text-center text-xs font-semibold text-slate-700 mt-2.5">Langkah 1</figcaption>
+        </figure>
+
+        <figure class="m-0 p-3 bg-white rounded-2xl border border-slate-200 shadow-sm">
+          <img src="https://asterlink.id/wp-content/uploads/2026/08/frameVideo2.webp"
+               onerror="this.src='https://placehold.co/260x220/F1F5F9/090E2C?text=Langkah+2'"
+               alt="Langkah 2"
+               loading="lazy"
+               class="w-full h-48 object-contain rounded-xl bg-slate-50" />
+          <figcaption class="text-center text-xs font-semibold text-slate-700 mt-2.5">Langkah 2</figcaption>
+        </figure>
+
+        <figure class="m-0 p-3 bg-white rounded-2xl border border-slate-200 shadow-sm">
+          <img src="https://asterlink.id/wp-content/uploads/2026/08/frameVideo3.webp"
+               onerror="this.src='https://placehold.co/260x220/F1F5F9/090E2C?text=Langkah+3'"
+               alt="Langkah 3"
+               loading="lazy"
+               class="w-full h-48 object-contain rounded-xl bg-slate-50" />
+          <figcaption class="text-center text-xs font-semibold text-slate-700 mt-2.5">Langkah 3</figcaption>
+        </figure>
+
+        <figure class="m-0 p-3 bg-white rounded-2xl border border-slate-200 shadow-sm">
+          <img src="https://asterlink.id/wp-content/uploads/2026/06/asterLinkLogo.webp"
+               onerror="this.src='https://placehold.co/260x220/F1F5F9/090E2C?text=Logo+Asterlink'"
+               alt="Logo Asterlink"
+               loading="lazy"
+               class="w-full h-48 object-contain rounded-xl bg-slate-50" />
+          <figcaption class="text-center text-xs font-semibold text-slate-700 mt-2.5">Logo Asterlink</figcaption>
+        </figure>
+      </div>
+    </div>
+  </section>
+
   <!-- ==================== 10. FOOTER ==================== -->
   <footer id="kontak" class="bg-[#090E2C] bg-grid-pattern text-slate-300 pt-16 pb-8 border-t border-white/10">
     <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -709,7 +901,12 @@
         <!-- Kiri: Logo & Deskripsi -->
         <div class="md:col-span-5 space-y-4">
           <div class="flex items-center gap-2.5">
-            <svg class="w-7 h-7 text-[#E52020]" viewBox="0 0 32 32" fill="none">
+            <img src="https://asterlink.id/wp-content/uploads/2026/06/asterLinkLogo.webp"
+                 onerror="this.style.display='none'; this.nextElementSibling.style.display='block';"
+                 alt="Logo Asterlink"
+                 loading="lazy"
+                 class="h-8 w-auto object-contain" />
+            <svg class="hidden w-7 h-7 text-[#E52020]" viewBox="0 0 32 32" fill="none">
               <path d="M16 3L29 27H3L16 3Z" fill="currentColor" />
               <path d="M16 11L22 23H10L16 11Z" fill="#090E2C" />
             </svg>
@@ -785,6 +982,112 @@
 
   <!-- ==================== JAVASCRIPT INTERAKTIF ==================== -->
   <script>
+    // 0. Spanduk Berubah-Ubah di Bagian Atas (Background & Teks Berganti + Bisa Diklik Langsung)
+    const topBanners = [
+      {
+        badge: 'Baru',
+        text: 'Wajah Baru Asterlink Hadir! Klik di sini untuk daftar Mitra & raih potensi untung hingga 5jt/bulan',
+        href: 'https://wa.me/6285353730891?text=Halo%20Asterlink%2C%20saya%20ingin%20daftar%20Mitra%20dari%20info%20website%20baru',
+        external: true,
+        bgStyle: 'linear-gradient(90deg, #090E2C 0%, #1D4ED8 55%, #090E2C 100%)'
+      },
+      {
+        badge: 'Promo Mitra',
+        text: 'Biaya admin transaksi 100% milik Mitra, tanpa target bulanan & tanpa biaya bulanan. Klik untuk tanya!',
+        href: 'https://wa.me/6285353730891?text=Halo%20Asterlink%2C%20saya%20ingin%20tanya%20promo%20kemitraan%20dan%20mesin%20EDC',
+        external: true,
+        bgStyle: 'linear-gradient(90deg, #090E2C 0%, #B91C1C 55%, #090E2C 100%)'
+      },
+      {
+        badge: 'Layanan',
+        text: 'Mini ATM, QRIS Nasional, PPOB & POS dalam satu platform. Klik untuk cek produk & layanan Asterlink',
+        href: '#produk-layanan',
+        external: false,
+        bgStyle: 'linear-gradient(90deg, #090E2C 0%, #0F766E 55%, #090E2C 100%)'
+      }
+    ];
+
+    let activeBannerIdx = 0;
+    const announcementBarEl = document.getElementById('top-announcement-bar');
+    const bannerLinkEl = document.getElementById('top-banner-link');
+    const bannerBadgeEl = document.getElementById('top-banner-badge');
+    const bannerTextEl = document.getElementById('top-banner-text');
+    const bannerPrevBtn = document.getElementById('banner-prev-btn');
+    const bannerNextBtn = document.getElementById('banner-next-btn');
+    const bannerDots = document.querySelectorAll('.banner-dot');
+
+    function renderTopBanner(index) {
+      if (!bannerLinkEl || !bannerBadgeEl || !bannerTextEl) return;
+      activeBannerIdx = (index + topBanners.length) % topBanners.length;
+      const item = topBanners[activeBannerIdx];
+
+      if (announcementBarEl && item.bgStyle) {
+        announcementBarEl.style.background = item.bgStyle;
+      }
+
+      bannerBadgeEl.textContent = item.badge;
+      bannerTextEl.textContent = item.text;
+      bannerLinkEl.setAttribute('href', item.href);
+
+      if (item.external) {
+        bannerLinkEl.setAttribute('target', '_blank');
+        bannerLinkEl.setAttribute('rel', 'noopener noreferrer');
+      } else {
+        bannerLinkEl.removeAttribute('target');
+        bannerLinkEl.removeAttribute('rel');
+      }
+
+      bannerDots.forEach((dot, idx) => {
+        if (idx === activeBannerIdx) {
+          dot.classList.remove('bg-white/40', 'w-1.5');
+          dot.classList.add('bg-[#E52020]', 'w-3');
+        } else {
+          dot.classList.remove('bg-[#E52020]', 'w-3');
+          dot.classList.add('bg-white/40', 'w-1.5');
+        }
+      });
+    }
+
+    if (bannerPrevBtn) {
+      bannerPrevBtn.addEventListener('click', (e) => {
+        e.stopPropagation();
+        renderTopBanner(activeBannerIdx - 1);
+      });
+    }
+
+    if (bannerNextBtn) {
+      bannerNextBtn.addEventListener('click', (e) => {
+        e.stopPropagation();
+        renderTopBanner(activeBannerIdx + 1);
+      });
+    }
+
+    bannerDots.forEach((dot) => {
+      dot.addEventListener('click', (e) => {
+        e.stopPropagation();
+        const idx = parseInt(dot.getAttribute('data-banner-idx'), 10);
+        if (!Number.isNaN(idx)) {
+          renderTopBanner(idx);
+        }
+      });
+    });
+
+    // Rotasi otomatis setiap 5 detik
+    let bannerTimer = setInterval(() => {
+      renderTopBanner(activeBannerIdx + 1);
+    }, 5000);
+
+    const announcementBar = document.getElementById('top-announcement-bar');
+    if (announcementBar) {
+      announcementBar.addEventListener('mouseenter', () => clearInterval(bannerTimer));
+      announcementBar.addEventListener('mouseleave', () => {
+        clearInterval(bannerTimer);
+        bannerTimer = setInterval(() => {
+          renderTopBanner(activeBannerIdx + 1);
+        }, 5000);
+      });
+    }
+
     // 1. Mobile Menu Toggle
     const mobileBtn = document.getElementById('mobile-menu-btn');
     const mobileMenu = document.getElementById('mobile-menu');
