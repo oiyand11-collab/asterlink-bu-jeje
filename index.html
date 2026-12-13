@@ -49,6 +49,24 @@
         #FFFFFF 72px
       );
     }
+
+    /* Kartu Potret Profil di bagian FAQ */
+    .photo-card {
+      background: #ffffff;
+      padding: 14px;
+      border-radius: 20px;
+      box-shadow: 0 12px 30px rgba(76, 59, 107, 0.12);
+      max-width: 360px;
+      width: 100%;
+    }
+
+    .photo-card img {
+      display: block;
+      width: 100%;
+      aspect-ratio: 3 / 5;
+      object-fit: cover;
+      border-radius: 14px;
+    }
   </style>
 </head>
 <body class="font-sans bg-white text-slate-800 antialiased selection:bg-[#E52020] selection:text-white">
@@ -700,23 +718,21 @@
             Punya pertanyaan seputar kemitraan kami? Kami punya jawabannya!
           </p>
 
-          <div class="relative">
-            <img <section class="faq">
-  <img class="faq-foto" src="foto-faq.jpg" alt="Foto di bagian FAQ">
-  <div class="faq-list">
-    <h2>FAQ</h2>
+          <div class="relative group flex justify-center lg:justify-start">
+            <div class="photo-card relative">
+              <!-- Ganti 'src' dengan path atau URL file gambar Anda -->
+              <img id="faq-agent-photo"
+                   src="Potret Selfie Lembut dengan Blus Lavender_5.png"
+                   onerror="if(!this.dataset.tried){this.dataset.tried='1';this.src='Potret Selfie Lembut dengan Blus Lavender.png';}else{this.src='https://placehold.co/360x600/F3F0F8/4C3B6B?text=Tim+Layanan+Asterlink';}"
+                   alt="Potret wanita berkacamata dengan blus lavender" />
 
-    <div class="faq-item">
-      <button class="faq-header" type="button">Apa itu Mitra Asterlink? <span class="faq-icon">+</span></button>
-      <div class="faq-body hidden"><p>Orang atau badan usaha yang bekerja sama dengan Asterlink untuk menyediakan layanan pembayaran digital.</p></div>
-    </div>
-
-    <div class="faq-item">
-      <button class="faq-header" type="button">Apa itu EDC? <span class="faq-icon">+</span></button>
-      <div class="faq-body hidden"><p>Mesin atau perangkat untuk memproses pembayaran non-tunai.</p></div>
-    </div>
-  </div>
-</section>
+              <!-- Tombol Pilih Foto untuk Pratinjau Langsung di Browser -->
+              <label for="faq-photo-upload"
+                     class="absolute top-6 right-6 px-3 py-1.5 rounded-full bg-[#090E2C]/85 hover:bg-[#090E2C] text-white text-[11px] font-semibold cursor-pointer shadow-md backdrop-blur-sm transition-all flex items-center gap-1.5">
+                <span>📷 Pilih Foto</span>
+              </label>
+              <input id="faq-photo-upload" type="file" accept="image/*" class="hidden" />
+            </div>
 
             <!-- Kartu Kontak Gelap Mengambang -->
             <a href="https://wa.me/6285353730891?text=Halo%20Asterlink%2C%20saya%20ingin%20bergabung%20menjadi%20mitra"
@@ -1189,6 +1205,22 @@
         }
       });
     });
+
+    // 4. Pratinjau Langsung Foto Tim Layanan FAQ
+    const faqPhotoInput = document.getElementById('faq-photo-upload');
+    const faqAgentPhoto = document.getElementById('faq-agent-photo');
+    if (faqPhotoInput && faqAgentPhoto) {
+      faqPhotoInput.addEventListener('change', (e) => {
+        const file = e.target.files && e.target.files[0];
+        if (file) {
+          const reader = new FileReader();
+          reader.onload = (ev) => {
+            faqAgentPhoto.src = ev.target.result;
+          };
+          reader.readAsDataURL(file);
+        }
+      });
+    }
   </script>
 </body>
 </html>
